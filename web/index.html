@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Music · every cell becomes a note</title>
+<meta name="description" content="Listen to microscope images. Each cell becomes a note: its height sets the pitch, its darkness the loudness, its size the length and its colour the instrument.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Cell Music</h1>
+    <p class="sub">Every cell becomes a note. Its <b>height</b> sets the pitch, its <b>darkness</b> the loudness, its <b>size</b> how long it lasts, and its <b>colour</b> the instrument. Choose a specimen, choose how to read it, and listen.</p>
+  </header>
+
+  <nav class="specimens" id="specimens" aria-label="Specimens"></nav>
+
+  <main class="stage">
+    <section class="viewer">
+      <div class="scope" id="scope">
+        <canvas id="view" aria-label="Microscope image. Hover a cell to see its note, click it to hear it."></canvas>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="caption" id="caption"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="transport">
+        <button id="play" class="primary" type="button">▶ Play</button>
+        <span class="clock" id="clock">0:00</span>
+        <button id="download" type="button" title="Download this version as a MIDI file">⬇ MIDI file</button>
+      </div>
+
+      <label>Read the image
+        <select id="mode">
+          <option value="x">Left → right (the original score)</option>
+          <option value="y">Top → bottom</option>
+          <option value="centre">Ripple from the centre</option>
+          <option value="sweep">Radar sweep around the centre</option>
+          <option value="tap">Ripple from where you click</option>
+        </select>
+      </label>
+
+      <div class="two">
+        <label>Scale <select id="scale"></select></label>
+        <label>Root <select id="root"></select></label>
+      </div>
+      <div class="scale-notes" id="scale-notes"></div>
+
+      <div class="two">
+        <label>Tempo <input id="bpm" type="range" min="50" max="140" value="84"><span class="val" id="bpm-out"></span></label>
+        <label>Length <input id="length" type="range" min="15" max="120" value="40"><span class="val" id="length-out"></span></label>
+      </div>
+      <div class="two">
+        <label>Max notes at once <input id="poly" type="range" min="1" max="6" value="3"><span class="val" id="poly-out"></span></label>
+        <label>Volume <input id="volume" type="range" min="0" max="100" value="70"><span class="val"></span></label>
+      </div>
+
+      <h2>Colour families → instruments</h2>
+      <ul class="families" id="families"></ul>
+
+      <div class="midi">
+        <button id="midi" type="button">MIDI out…</button>
+        <span class="note" id="midi-status" role="status"></span>
+      </div>
+    </aside>
+  </main>
+
+  <section class="how" aria-labelledby="h-how">
+    <h2 id="h-how">How an image becomes music</h2>
+    <ol class="pipeline">
+      <li><b>Find the cells.</b> The image is split into shapes. For the saliva portrait these are the exact contours of the original notebook; the other images are segmented automatically.</li>
+      <li><b>Measure each one.</b> Position (x, y), area in pixels, average colour and luminosity <span class="dim">(0.2126 R + 0.7152 G + 0.0722 B)</span>.</li>
+      <li><b>Map to music.</b>
+        <table class="map">
+          <tr><td>Height in the image</td><td>→</td><td>Pitch (higher cell, higher note)</td></tr>
+          <tr><td>Darkness</td><td>→</td><td>Loudness (darker cell, louder note)</td></tr>
+          <tr><td>Area</td><td>→</td><td>Duration (bigger cell, longer note)</td></tr>
+          <tr><td>Reading order</td><td>→</td><td>When the note starts</td></tr>
+          <tr><td>Colour family</td><td>→</td><td>Instrument and MIDI channel</td></tr>
+        </table>
+      </li>
+      <li><b>Play it.</b> Notes fall on a sixteenth-note grid of the tempo; when too many cells start together, the largest ones win. "Chromatic · original" uses the notebook's mapping over the whole piano (A0 to C8); the scales fold the same heights into three octaves.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p id="credits"></p>
+    <p>Cell Music by <a href="https://rominasr.github.io/I-am-Romina/" rel="noopener">Romina Soledad Romay</a> · <a href="https://github.com/RominaSR/bio-data-music-portrait" rel="noopener">source code and notebook</a>. The saliva sample comes from an anonymised participant.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
