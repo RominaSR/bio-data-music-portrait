@@ -1,4 +1,4 @@
-# 🎼 **Bio-data music portrait – Translating saliva into music** 
+# 🎼 **Bio-data music portrait** 
 
 🔬 **A data-driven approach to composing music from biological signals**  
 
