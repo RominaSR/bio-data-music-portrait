@@ -19,3 +19,9 @@ Click the button below to open and run this notebook in Google Colab:
 ## 📽️ Video  
 🎥 **Check out the demo video here:**  
 👉 [![Watch the Video](https://img.shields.io/badge/Watch-Video-red?style=for-the-badge&logo=youtube)](https://youtu.be/NkB7thNJmGY)
+
+## 🔒 Data and privacy
+The data in this repository come from one anonymised participant, referred to as **Participant 8**. No name or other identifying information is included. The data are shared to make the notebook reproducible; please do not try to re-identify the participant.
+
+## License
+Code: [MIT](LICENSE). Data: shared for research and educational use only.
