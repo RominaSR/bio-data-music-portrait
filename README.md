@@ -36,7 +36,7 @@ flowchart LR
 - five ways to read an image: left to right (the original score), top to bottom, a ripple from the centre, a radar sweep, or a ripple from where you click;
 - the original chromatic mapping, or a musical scale (pentatonic, modes, blues, hirajoshi…);
 - each object plays a note when the cursor reaches it, longer for big objects and shorter for small ones; or move your own mouse over the image and each object sounds while you stay on it;
-- height sets the pitch (over 2 to 6 octaves), darkness the loudness, and colour the instrument (warm colours → violins, horn, cellos; yellow-green → oboe, clarinet, flute; blue-violet → harp, violas, glockenspiel; grey → piano, marimba), played with real recordings of a chamber orchestra;
+- height sets the pitch (5 octaves by default, 2 to 7), darkness the loudness, and colour the instrument (warm colours → violins, horn, cellos; yellow-green → oboe, clarinet, flute; blue-violet → harp, violas, glockenspiel; grey → piano, marimba), played with real recordings of a chamber orchestra;
 - the outline colours the sound: spiky objects shimmer, long ones slide in, round ones start softly; position in the image sets the stereo position;
 - hover an object to see its note, click it to hear it;
 - live MIDI output (Web MIDI), and a download of the version you are hearing as a MIDI file.

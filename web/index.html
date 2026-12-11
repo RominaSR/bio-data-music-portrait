@@ -50,7 +50,7 @@
       <div class="scale-notes" id="scale-notes"></div>
 
       <div class="two">
-        <label>Pitch range <input id="range" type="range" min="2" max="6" value="4"><span class="val" id="range-out"></span></label>
+        <label>Pitch range <input id="range" type="range" min="2" max="7" value="5"><span class="val" id="range-out"></span></label>
         <label>Length <input id="length" type="range" min="15" max="120" value="40"><span class="val" id="length-out"></span></label>
       </div>
       <label>Longest note <input id="maxlen" type="range" min="5" max="60" value="25"><span class="val" id="maxlen-out"></span></label>
@@ -78,7 +78,7 @@
       <li><b>Measure each one.</b> Position (x, y), area in pixels, average colour, luminosity <span class="dim">(0.2126 R + 0.7152 G + 0.0722 B)</span>, and its shape: roundness, elongation and spikiness (how far the outline is from its convex hull).</li>
       <li><b>Map to music.</b>
         <table class="map">
-          <tr><td>Height in the image</td><td>→</td><td>Pitch (higher cell, higher note), over 2 to 6 octaves</td></tr>
+          <tr><td>Height in the image</td><td>→</td><td>Pitch (higher cell, higher note), over 2 to 7 octaves</td></tr>
           <tr><td>Darkness</td><td>→</td><td>Loudness (darker cell, louder note)</td></tr>
           <tr><td>Size</td><td>→</td><td>Duration (small: a short note · biggest: the “Longest note” setting); the note starts when the cursor reaches the object</td></tr>
           <tr><td>Colour family</td><td>→</td><td>Instrument: warm colours → violins, horn, cellos · yellow-green → oboe, clarinet, flute · blue-violet → harp, violas, glockenspiel · grey → piano, marimba</td></tr>

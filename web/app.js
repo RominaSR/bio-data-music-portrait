@@ -34,10 +34,10 @@
 
   // Each specimen opens with its own reading, scale and speed (all can be changed)
   const PRESETS = {
-    saliva:      { mode: "x", scale: "Lydian", root: 5, length: 50, poly: 5, range: 4, maxlen: 25 },
-    pollen:      { mode: "sweep", scale: "Minor pentatonic", root: 9, length: 40, poly: 5, range: 4, maxlen: 22,
+    saliva:      { mode: "x", scale: "Lydian", root: 5, length: 50, poly: 5, range: 5, maxlen: 25 },
+    pollen:      { mode: "sweep", scale: "Minor pentatonic", root: 9, length: 40, poly: 5, range: 5, maxlen: 22,
                    inst: { round: "Harp", spiky: "Flute", long: "Clarinet", small: "Glockenspiel" } },
-    moss:        { mode: "centre", scale: "Major pentatonic", root: 7, length: 40, poly: 4, range: 4, maxlen: 25 },
+    moss:        { mode: "centre", scale: "Major pentatonic", root: 7, length: 40, poly: 4, range: 5, maxlen: 25 },
   };
   const GROUP_TITLE = { colour: "Colour families → instruments", shape: "Shape families → instruments", structure: "Parts of the cell → instruments" };
 
@@ -188,7 +188,7 @@
       const chip = li.querySelector(".chip"), sel = li.querySelector("select");
       chip.style.background = f.swatch;
       sel.value = sound[k];
-      sel.addEventListener("change", () => { sound[k] = sel.value; if (ctx) loadInstrument(sel.value); reschedule(); });
+      sel.addEventListener("change", () => { sound[k] = sel.value; if (ctx) withSection(sel.value).forEach(loadInstrument); reschedule(); });
       chip.addEventListener("click", () => {
         muted[k] = !muted[k]; li.classList.toggle("off", muted[k]);
         chip.setAttribute("aria-pressed", String(!muted[k]));
@@ -305,22 +305,33 @@
         .then(buf => { (buffers[name] ||= {})[m] = buf; })));
     return loading[name];
   }
-  function preloadCurrent() { for (const f of fams) loadInstrument(sound[spec.key + ":" + f.name]); }
-  // Bring a note into the instrument's recorded range by whole octaves, then pick the nearest recording
+  const withSection = n => [n, ...(SECTION[n] || [])];
+  function preloadCurrent() { for (const f of fams) withSection(sound[spec.key + ":" + f.name]).forEach(loadInstrument); }
+  // When a note is outside an instrument's real range, a neighbour of the same family plays it
+  // (below the violins: violas, then cellos), so the whole pitch range stays audible.
+  const SECTION = {
+    Violins: ["Violas", "Cellos"], Violas: ["Violins", "Cellos"], Cellos: ["Violas", "Violins"],
+    Flute: ["Clarinet", "Bassoon"], Oboe: ["Flute", "Clarinet", "Bassoon"], Clarinet: ["Flute", "Bassoon"],
+    Bassoon: ["Clarinet", "Flute"], Horn: ["Cellos", "Violas", "Violins"],
+    Glockenspiel: ["Harp"], Marimba: ["Harp"], Harp: [], Piano: [],
+  };
+  const inRange = (name, midi) => { const ms = MANIFEST[name]; return ms && midi >= ms[0] - 3 && midi <= ms[ms.length - 1] + 3; };
   function nearest(name, midi) {
-    const ms = MANIFEST[name]; if (!ms) return null;
-    const lo = ms[0], hi = ms[ms.length - 1];
-    while (midi > hi + 2) midi -= 12;
-    while (midi < lo - 2) midi += 12;
+    if (!MANIFEST[name]) return null;
+    if (!inRange(name, midi)) { const alt = (SECTION[name] || []).find(n => inRange(n, midi)); if (alt) name = alt; }
+    const ms = MANIFEST[name], lo = ms[0], hi = ms[ms.length - 1];
+    while (midi > hi + 3) midi -= 12;                                       // nobody can play it: fold by octaves
+    while (midi < lo - 3) midi += 12;
     let best = ms[0]; for (const m of ms) if (Math.abs(m - midi) < Math.abs(best - midi)) best = m;
-    return { midi, sample: best };
+    return { name, midi, sample: best };
   }
 
   // Start a voice at time `at`. If `end` is given, it releases then; otherwise it holds
   // until the returned handle's release() is called (mouse mode).
   function voice(n, at, end) {
-    const c = n.c, fi = famOf.get(c.family) ?? 0, k = famKey(c), name = sound[k], S = SOUNDS[name];
-    const pick = nearest(name, n.midi);
+    const c = n.c, fi = famOf.get(c.family) ?? 0, k = famKey(c);
+    const pick = nearest(sound[k], n.midi);
+    const name = pick ? pick.name : sound[k], S = SOUNDS[name];
     const buf = pick && buffers[name] && buffers[name][pick.sample];
     if (!buf) { loadInstrument(name); return { release() {}, until: end ?? 0 }; }   // still loading: skip this note
     const midi = pick.midi, vel = 0.3 + 0.7 * n.vel;
@@ -371,7 +382,7 @@
     if ($("mode").value === "hover") return;
     audioInit();
     $("play").textContent = "Loading…";
-    await Promise.all(fams.map(f => loadInstrument(sound[spec.key + ":" + f.name])));
+    await Promise.all(fams.flatMap(f => withSection(sound[spec.key + ":" + f.name]).map(loadInstrument)));
     buildNotes();
     playing = true; t0 = ctx.currentTime + 0.12; next = 0; lit.clear(); scheduled = [];
     endAt = pieceLen() + 2;
@@ -541,7 +552,7 @@
     if (mode === "hover") { audioInit(); preloadCurrent(); return; }
     if (mode === "tap") { origin = { x, y }; if (playing) stop(); start(); return; }
     if (!c || muted[famKey(c)]) return;
-    audioInit(); loadInstrument(sound[famKey(c)]);                         // click: hear this object for as long as its size says
+    audioInit(); withSection(sound[famKey(c)]).forEach(loadInstrument);                         // click: hear this object for as long as its size says
     const len = durOf(c);
     voice({ c, midi: pitchOf(c), vel: c.dark }, ctx.currentTime + 0.02, ctx.currentTime + 0.02 + len);
     lit.set(c, { at: ctx.currentTime, end: ctx.currentTime + len });
