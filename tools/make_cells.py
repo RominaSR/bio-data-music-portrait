@@ -45,16 +45,15 @@ def segment(name, img):
     if name == 'pollen':
         _, t = otsu(gray, 7)
         fg = cv2.GaussianBlur(gray, (9, 9), 0) > 0.8 * t; fg = clean(fg, 7, 300); return split(fg, 5), 300
-    if name == 'nuclei':
-        b = img[..., 0].astype(int) - (img[..., 1].astype(int) + img[..., 2].astype(int)) // 2
-        fg = cv2.GaussianBlur(np.clip(b, 0, 255).astype(np.uint8), (5, 5), 0) > 40
-        fg = clean(fg, 3, 40)
-        bb = ndi.gaussian_filter(np.clip(b, 0, 255).astype(float), 3)
-        dist = ndi.distance_transform_edt(fg)
-        score = bb / (bb.max() or 1) + dist / (dist.max() or 1)
-        pk = peak_local_max(score, min_distance=7, labels=label(fg), exclude_border=False)
-        mk = np.zeros(fg.shape, int); mk[tuple(pk.T)] = np.arange(1, len(pk) + 1)
-        return watershed(-score, mk, mask=fg), 40
+    if name == 'moss':
+        # cell interiors are green; walls are yellow, cyan or pink: keep where green dominates
+        b_, g_, r_ = cv2.split(img.astype(float))
+        gn = cv2.GaussianBlur(np.clip(g_ - (r_ + b_) / 2, 0, 255).astype(np.uint8), (7, 7), 0)
+        _, t = otsu(gn, 1)
+        fg = (gn > 1.15 * t).astype(np.uint8)
+        fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+        fg = ndi.binary_fill_holes(fg)
+        return split(fg, 3), 400
 
 
 COLOR_NAMES = [("black",(0,0,0)),("white",(255,255,255)),("red",(255,0,0)),("lime",(0,255,0)),
@@ -113,7 +112,7 @@ def colour_families(cells, k):
         used.add(n); fam[j] = n
     for c, l in zip(cells, labels.ravel()): c["family"] = c["swatch"] = fam[int(l)]
 
-MIN_AREA = {"pollen": 300, "nuclei": 40}
+MIN_AREA = {"pollen": 300, "moss": 400}
 
 def public(name):
     img = cv2.imread(f"web/img/{name}.jpg"); rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
@@ -153,9 +152,9 @@ META = {
  "pollen": dict(title="Pollen grains", subtitle="Sunflower, morning glory, lily and more · scanning electron microscope",
    credit="Dartmouth College Electron Microscope Facility", license="Public domain",
    url="https://commons.wikimedia.org/wiki/File:Misc_pollen.jpg", groups="shape"),
- "nuclei": dict(title="Cell nuclei", subtitle="Liver cancer cells (H4IIE): nuclei stained blue, over the light image · 400×",
-   credit="Shinryuu (Wikimedia Commons)", license="Public domain",
-   url="https://commons.wikimedia.org/wiki/File:H4IIE_cells_with_stained_nuclei.jpg", groups="colour"),
+ "moss": dict(title="Moss leaf cells", subtitle="A moss leaf, one cell thick, full of chloroplasts · light microscope",
+   credit="KarlGaff (Wikimedia Commons)", license="CC BY-SA 4.0",
+   url="https://commons.wikimedia.org/wiki/File:Bryophyte_Leaf_Cells.jpg", groups="colour"),
 }
 
 if __name__ == "__main__":

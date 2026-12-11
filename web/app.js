@@ -37,7 +37,7 @@
     saliva:      { mode: "x", scale: "Lydian", root: 5, length: 50, poly: 5, range: 4, maxlen: 25 },
     pollen:      { mode: "sweep", scale: "Minor pentatonic", root: 9, length: 40, poly: 5, range: 4, maxlen: 22,
                    inst: { round: "Harp", spiky: "Flute", long: "Clarinet", small: "Glockenspiel" } },
-    nuclei:      { mode: "centre", scale: "Major pentatonic", root: 0, length: 36, poly: 5, range: 4, maxlen: 25 },
+    moss:        { mode: "centre", scale: "Major pentatonic", root: 7, length: 40, poly: 4, range: 4, maxlen: 25 },
   };
   const GROUP_TITLE = { colour: "Colour families → instruments", shape: "Shape families → instruments", structure: "Parts of the cell → instruments" };
 

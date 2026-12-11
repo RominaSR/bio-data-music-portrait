@@ -32,7 +32,7 @@ flowchart LR
 
 **1. The notebook** (`Code_Portrait_salivaire.ipynb`) is the original analysis, step by step: contours, measurements, colour names, MIDI score and an audio preview. It runs in Colab with *Runtime → Run all*, with no Google Drive needed. It reproduces the original score (`musical_score_final_v5.mid`) note for note.
 
-**2. Cell Music** ([cell-music.pages.dev](https://cell-music.pages.dev), code in `web/`) is an interactive version that plays the saliva portrait and two other real microscope images (pollen grains and cell nuclei):
+**2. Cell Music** ([cell-music.pages.dev](https://cell-music.pages.dev), code in `web/`) is an interactive version that plays the saliva portrait and two other real microscope images (pollen grains and moss leaf cells):
 - five ways to read an image: left to right (the original score), top to bottom, a ripple from the centre, a radar sweep, or a ripple from where you click;
 - the original chromatic mapping, or a musical scale (pentatonic, modes, blues, hirajoshi…);
 - each object plays a note when the cursor reaches it, longer for big objects and shorter for small ones; or move your own mouse over the image and each object sounds while you stay on it;
@@ -61,7 +61,7 @@ It is a static site with no server side and no uploads. It uses only its own fil
 |---|---|---|
 | Saliva crystals | Participant 8, anonymised (this project) | — |
 | [Pollen grains](https://commons.wikimedia.org/wiki/File:Misc_pollen.jpg) | Dartmouth College Electron Microscope Facility | Public domain |
-| [Cell nuclei (H4IIE)](https://commons.wikimedia.org/wiki/File:H4IIE_cells_with_stained_nuclei.jpg) | Shinryuu, Wikimedia Commons | Public domain |
+| [Moss leaf cells](https://commons.wikimedia.org/wiki/File:Bryophyte_Leaf_Cells.jpg) | KarlGaff, Wikimedia Commons | CC BY-SA 4.0 |
 
 **Instrument recordings:** [VS Chamber Orchestra: Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios, CC0 (public domain). `tools/build_samples.py` picks one dynamic layer per instrument, checks each recording's real pitch, trims, normalises and encodes them to `web/samples/`.
 
@@ -69,4 +69,4 @@ It is a static site with no server side and no uploads. It uses only its own fil
 The data in this repository come from one anonymised participant, referred to as **Participant 8**. No name or other identifying information is included, and the original microscope photo is not published. The data are shared to make the notebook reproducible; please do not try to re-identify the participant.
 
 ## License
-Code: [MIT](LICENSE). Saliva data: shared for research and educational use only. Other images: public domain, see above.
+Code: [MIT](LICENSE). Saliva data: shared for research and educational use only. Other images: public domain or CC BY-SA 4.0, see above.
