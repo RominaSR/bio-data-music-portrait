@@ -2,7 +2,7 @@
 
 **Turning microscope images into music: every cell becomes a note.**
 
-[![Play it live](https://img.shields.io/badge/▶_Play_it_live-Cell_Music-ff8fc0?style=for-the-badge)](https://cell-music.pages.dev)
+[![Play it live](https://img.shields.io/badge/▶_Play_it_live-Cell_Music-ff8fc0?style=for-the-badge)](https://rominasr.github.io/bio-data-music-portrait/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RominaSR/bio-data-music-portrait/blob/main/Code_Portrait_salivaire.ipynb)
 [![Watch the video](https://img.shields.io/badge/Watch-Video-red?logo=youtube)](https://youtu.be/NkB7thNJmGY)
 
@@ -32,7 +32,7 @@ flowchart LR
 
 **1. The notebook** (`Code_Portrait_salivaire.ipynb`) is the original analysis, step by step: contours, measurements, colour names, MIDI score and an audio preview. It runs in Colab with *Runtime → Run all*, with no Google Drive needed. It reproduces the original score (`musical_score_final_v5.mid`) note for note.
 
-**2. Cell Music** ([cell-music.pages.dev](https://cell-music.pages.dev), code in `web/`) is an interactive version that plays the saliva portrait and two other real microscope images (pollen grains and moss leaf cells):
+**2. Cell Music** ([rominasr.github.io/bio-data-music-portrait](https://rominasr.github.io/bio-data-music-portrait/), code in `web/`) is an interactive version that plays the saliva portrait and two other real microscope images (pollen grains and moss leaf cells):
 - five ways to read an image: left to right (the original score), top to bottom, a ripple from the centre, a radar sweep, or a ripple from where you click;
 - the original chromatic mapping, or a musical scale (pentatonic, modes, blues, hirajoshi…);
 - each object plays a note when the cursor reaches it, longer for big objects and shorter for small ones; or move your own mouse over the image and each object sounds while you stay on it;
